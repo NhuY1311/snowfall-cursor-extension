@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Tuyết Lấp Lánh & Thú Cưng Theo Chuột",
+  "version": "1.0.0",
+  "description": "Thêm hiệu ứng hạt tuyết lấp lánh tương tác theo chuột và đàn thú cưng mùa đông đi dạo ở đáy màn hình cho mọi website.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tuyết Lấp Lánh & Thú Cưng",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file://*/*"
+      ],
+      "js": [
+        "pre-init.js",
+        "snow-cursor.js",
+        "snow-pets.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

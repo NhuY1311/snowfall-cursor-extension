@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuyết Lấp Lánh &amp; Thú Cưng</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="title">❄️ Tuyết Theo Chuột</div>
+    <button type="button" class="reset-btn" id="resetBtn">Mặc định</button>
+  </header>
+
+  <section class="master-toggles">
+    <label class="switch-card">
+      <span>✨ Hiệu ứng tuyết theo chuột</span>
+      <input type="checkbox" id="cursorEnabledCheck" />
+    </label>
+    <label class="switch-card">
+      <span>🐧 Thú cưng đi dưới màn hình</span>
+      <input type="checkbox" id="petsEnabledCheck" />
+    </label>
+  </section>
+
+  <section class="group">
+    <div class="label">Preset nhanh</div>
+    <div class="grid-3">
+      <button type="button" class="chip-btn" data-preset="winter">❄️ Đêm đông</button>
+      <button type="button" class="chip-btn" data-preset="christmas">🎄 Giáng Sinh</button>
+      <button type="button" class="chip-btn" data-preset="magic">🪄 Phép thuật</button>
+      <button type="button" class="chip-btn" data-preset="blizzard">🌬️ Bão tuyết</button>
+      <button type="button" class="chip-btn" data-preset="sakura">🌸 Anh đào</button>
+      <button type="button" class="chip-btn" data-preset="minimal">🤍 Tối giản</button>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="label">Màu sắc</div>
+    <div class="swatches">
+      <button type="button" class="swatch" data-color="white" style="background: #ffffff;" title="Trắng tinh"></button>
+      <button type="button" class="swatch" data-color="ice" style="background: #38bdf8;" title="Xanh băng"></button>
+      <button type="button" class="swatch" data-color="gold" style="background: #facc15;" title="Vàng kim"></button>
+      <button type="button" class="swatch" data-color="pink" style="background: #f472b6;" title="Hồng phấn"></button>
+      <button type="button" class="swatch" data-color="violet" style="background: #a78bfa;" title="Tím sương"></button>
+      <button type="button" class="swatch" data-color="mint" style="background: #34d399;" title="Xanh ngọc"></button>
+      <button type="button" class="swatch swatch-rainbow" data-color="rainbow" title="Cầu vồng"></button>
+      <button type="button" class="swatch swatch-aurora" data-color="aurora" title="Cực quang"></button>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="label">Hình dạng</div>
+    <div class="grid-4">
+      <button type="button" class="chip-btn" data-shape="classic">❄️ Cổ điển</button>
+      <button type="button" class="chip-btn" data-shape="fern">✳️ Hoa băng</button>
+      <button type="button" class="chip-btn" data-shape="mixed">✨ Đa dạng</button>
+      <button type="button" class="chip-btn" data-shape="star">✦ Sao băng</button>
+      <button type="button" class="chip-btn" data-shape="diamond">❖ Pha lê</button>
+      <button type="button" class="chip-btn" data-shape="flower">✿ Hoa tuyết</button>
+      <button type="button" class="chip-btn" data-shape="heart">♡ Trái tim</button>
+      <button type="button" class="chip-btn" data-shape="orb">● Hạt tròn</button>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="label">Hiệu ứng &amp; Tương phản</div>
+    <div class="grid-2">
+      <label class="mini-check"><input type="checkbox" id="ambientSnowCheck" /><span>Tuyết rơi nền</span></label>
+      <label class="mini-check"><input type="checkbox" id="snowAccumCheck" /><span>Tuyết đọng đáy</span></label>
+      <label class="mini-check"><input type="checkbox" id="constellationCheck" /><span>Mạng tinh thể</span></label>
+      <label class="mini-check"><input type="checkbox" id="magnetCheck" /><span>Xoáy hút chuột</span></label>
+    </div>
+    <div class="grid-3" style="margin-top: 6px;">
+      <button type="button" class="chip-btn" data-light="auto">Nền: Tự động</button>
+      <button type="button" class="chip-btn" data-light="dark">Nền tối</button>
+      <button type="button" class="chip-btn" data-light="light">Nền sáng</button>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="label">
+      <span>Số thú cưng dưới màn hình</span>
+      <span id="petCountVal">3</span>
+    </div>
+    <input type="range" id="petCountInput" min="1" max="8" step="1" value="3" />
+    <div class="grid-3" style="margin-top: 6px;">
+      <button type="button" class="chip-btn" data-species="penguin">🐧 Cánh cụt</button>
+      <button type="button" class="chip-btn" data-species="fox">🦊 Cáo tuyết</button>
+      <button type="button" class="chip-btn" data-species="rabbit">🐇 Thỏ trắng</button>
+      <button type="button" class="chip-btn" data-species="reindeer">🦌 Tuần lộc</button>
+      <button type="button" class="chip-btn" data-species="cat">🐈 Mèo tuyết</button>
+      <button type="button" class="chip-btn" data-species="bear">🐻‍❄️ Gấu trắng</button>
+    </div>
+  </section>
+
+  <footer class="footer">Áp dụng tức thì cho tất cả tab đang mở ✨</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

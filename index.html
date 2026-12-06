@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hiệu Ứng Hạt Tuyết Lấp Lánh Theo Chuột</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="midnight">
+  <div class="ambient-stars" aria-hidden="true"></div>
+
+  <div class="zen-clock" id="zenClock" aria-hidden="true">
+    <div class="zen-time" id="zenTime">21:00</div>
+    <div class="zen-date" id="zenDate">Chủ Nhật, 06/12/2026</div>
+  </div>
+  <button type="button" class="zen-exit-btn" id="zenExitBtn">Thoát Zen (Phím H)</button>
+
+  <main class="layout">
+    <section class="hero">
+      <div class="badge">
+        <span class="badge-dot" id="badgeDot"></span>
+        <span>Sparkling Snow Cursor v2</span>
+      </div>
+      <h1>Hiệu ứng hạt tuyết lấp lánh theo chuột</h1>
+      <p>
+        Lướt chuột để tạo dải tuyết phát sáng, nhấp chuột để bung chùm tinh thể hoặc <strong>nhấn giữ chuột</strong> để tụ năng lượng nổ pháo hoa tuyết.
+      </p>
+      <div class="hint-pills">
+        <span class="hint-pill">✨ Lướt chuột: Rải tuyết</span>
+        <span class="hint-pill">❄️ Click: Bung tuyết</span>
+        <span class="hint-pill">⚡ Giữ chuột: Tụ năng lượng</span>
+        <span class="hint-pill">🐧 Chạm thú cưng đáy màn</span>
+        <span class="hint-pill">🧘 Phím H: Zen Mode</span>
+      </div>
+
+      <div class="no-snow-demo" id="noSnowDemo">
+        <strong>🚫 Vùng loại trừ mẫu (.no-snow-demo)</strong>
+        Khi bật <code>excludeSelector</code>, rê chuột hoặc click vào khung này sẽ tự ngắt hiệu ứng tuyết để không che video hoặc form nhập liệu.
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Nhúng nhanh vào web với:
+      <code>&lt;script src="snow-cursor.js"&gt;&lt;/script&gt;</code>
+    </div>
+  </main>
+
+  <aside class="control-panel" id="controlPanel">
+    <div class="panel-header">
+      <div class="panel-title">❄️ Tùy chỉnh hiệu ứng</div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="zenModeBtn" title="Chế độ thư giãn Zen (Phím H)">🧘 Zen</button>
+        <button type="button" class="icon-btn" id="resetBtn">Mặc định</button>
+        <button type="button" class="icon-btn" id="togglePanelBtn">Thu gọn</button>
+      </div>
+    </div>
+
+    <div class="panel-tabs" id="panelTabs">
+      <button type="button" class="tab-btn active" data-tab="style">Kiểu dáng</button>
+      <button type="button" class="tab-btn" data-tab="physics">Vật lý</button>
+      <button type="button" class="tab-btn" data-tab="pets">Thú cưng</button>
+      <button type="button" class="tab-btn" data-tab="embed">Nền &amp; Nhúng</button>
+    </div>
+
+    <div class="panel-body">
+      <!-- TAB 1: KIỂU DÁNG -->
+      <div class="tab-pane active" data-pane="style">
+        <div class="control-group">
+          <div class="control-label">
+            <span>Bộ phối nhanh (Preset)</span>
+            <span class="control-value" id="presetLabelVal">Tùy chỉnh</span>
+          </div>
+          <div class="preset-grid" id="presetGrid">
+            <button type="button" class="preset-btn active" data-preset="winter">❄️ Đêm đông</button>
+            <button type="button" class="preset-btn" data-preset="christmas">🎄 Giáng Sinh</button>
+            <button type="button" class="preset-btn" data-preset="magic">🪄 Phép thuật</button>
+            <button type="button" class="preset-btn" data-preset="blizzard">🌬️ Bão tuyết</button>
+            <button type="button" class="preset-btn" data-preset="sakura">🌸 Anh đào</button>
+            <button type="button" class="preset-btn" data-preset="minimal">🤍 Tối giản</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Màu sắc hạt tuyết</span>
+            <span class="control-value" id="colorLabelVal">Trắng tinh</span>
+          </div>
+          <div class="color-swatches">
+            <button type="button" class="swatch-btn active" data-color="white" data-label="Trắng tinh" data-glow="#ffffff" style="--swatch-bg: radial-gradient(circle at 35% 35%, #ffffff, #dbeafe);" title="Trắng tinh"></button>
+            <button type="button" class="swatch-btn" data-color="ice" data-label="Xanh băng" data-glow="#7dd3fc" style="--swatch-bg: radial-gradient(circle at 35% 35%, #e0f2fe, #38bdf8);" title="Xanh băng"></button>
+            <button type="button" class="swatch-btn" data-color="gold" data-label="Vàng kim" data-glow="#fde047" style="--swatch-bg: radial-gradient(circle at 35% 35%, #fef9c3, #f59e0b);" title="Vàng kim"></button>
+            <button type="button" class="swatch-btn" data-color="pink" data-label="Hồng phấn" data-glow="#f9a8d4" style="--swatch-bg: radial-gradient(circle at 35% 35%, #fce7f3, #ec4899);" title="Hồng phấn"></button>
+            <button type="button" class="swatch-btn" data-color="violet" data-label="Tím sương" data-glow="#c4b5fd" style="--swatch-bg: radial-gradient(circle at 35% 35%, #ede9fe, #8b5cf6);" title="Tím sương"></button>
+            <button type="button" class="swatch-btn" data-color="mint" data-label="Xanh ngọc" data-glow="#6ee7b7" style="--swatch-bg: radial-gradient(circle at 35% 35%, #d1fae5, #10b981);" title="Xanh ngọc"></button>
+            <button type="button" class="swatch-btn swatch-rainbow" data-color="rainbow" data-label="Cầu vồng" data-glow="#f9a8d4" title="Cầu vồng"></button>
+            <button type="button" class="swatch-btn swatch-aurora" data-color="aurora" data-label="Cực quang" data-glow="#6ee7b7" title="Cực quang chuyển sắc mượt"></button>
+            <label class="custom-color-wrap" id="customColorWrap" title="Tự chọn màu HEX">
+              <span>+</span>
+              <input type="color" id="customColorInput" value="#67e8f9" />
+            </label>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Hình dạng tinh thể</span>
+            <span class="control-value" id="shapeLabelVal">6 cánh cổ điển</span>
+          </div>
+          <div class="shape-grid">
+            <button type="button" class="shape-btn active" data-shape="classic" data-label="6 cánh cổ điển"><span class="shape-icon">❄️</span><span class="shape-name">Cổ điển</span></button>
+            <button type="button" class="shape-btn" data-shape="fern" data-label="Hoa băng kép"><span class="shape-icon">✳️</span><span class="shape-name">Hoa băng</span></button>
+            <button type="button" class="shape-btn" data-shape="mixed" data-label="Đa tinh thể"><span class="shape-icon">✨</span><span class="shape-name">Đa dạng</span></button>
+            <button type="button" class="shape-btn" data-shape="star" data-label="Sao băng 8 cánh"><span class="shape-icon">✦</span><span class="shape-name">Sao băng</span></button>
+            <button type="button" class="shape-btn" data-shape="diamond" data-label="Pha lê kim cương"><span class="shape-icon">❖</span><span class="shape-name">Pha lê</span></button>
+            <button type="button" class="shape-btn" data-shape="flower" data-label="Hoa tuyết 6 cánh"><span class="shape-icon">✿</span><span class="shape-name">Hoa tuyết</span></button>
+            <button type="button" class="shape-btn" data-shape="heart" data-label="Trái tim băng"><span class="shape-icon">♡</span><span class="shape-name">Trái tim</span></button>
+            <button type="button" class="shape-btn" data-shape="orb" data-label="Hạt tuyết tròn"><span class="shape-icon">●</span><span class="shape-name">Hạt tròn</span></button>
+            <button type="button" class="shape-btn" data-shape="emoji" data-label="Emoji tự chọn"><span class="shape-icon">🌸</span><span class="shape-name">Emoji</span></button>
+            <button type="button" class="shape-btn" data-shape="image" data-label="Ảnh / Icon riêng"><span class="shape-icon">🖼️</span><span class="shape-name">Ảnh/SVG</span></button>
+          </div>
+        </div>
+
+        <div class="sub-box" id="emojiBox">
+          <div class="control-label">
+            <span>Nhập Emoji (có thể nhập nhiều)</span>
+          </div>
+          <input type="text" class="text-input" id="customEmojiInput" value="❄️ ✨" maxlength="24" placeholder="Ví dụ: 🌸 ✨ ⭐" />
+          <div class="quick-chips">
+            <button type="button" class="quick-chip" data-emoji="❄️ ✨">❄️ ✨</button>
+            <button type="button" class="quick-chip" data-emoji="🌸 💮">🌸 💮</button>
+            <button type="button" class="quick-chip" data-emoji="⭐ ✨ 💫">⭐ 💫</button>
+            <button type="button" class="quick-chip" data-emoji="🍀 🍃">🍀 🍃</button>
+            <button type="button" class="quick-chip" data-emoji="🦋 ✨">🦋 ✨</button>
+            <button type="button" class="quick-chip" data-emoji="💎 ❄️">💎 ❄️</button>
+          </div>
+        </div>
+
+        <div class="sub-box" id="imageBox">
+          <div class="control-label">
+            <span>Link ảnh PNG/SVG hoặc chọn file từ máy</span>
+          </div>
+          <div class="text-input-row">
+            <input type="text" class="text-input" id="customImageInput" placeholder="Dán URL ảnh hoặc chọn tệp..." />
+            <label class="upload-label">
+              Chọn ảnh
+              <input type="file" id="imageFileInput" accept="image/*" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: VẬT LÝ & TƯƠNG TÁC -->
+      <div class="tab-pane" data-pane="physics">
+        <div class="sliders-grid">
+          <div class="control-group">
+            <div class="control-label">
+              <span>Mật độ</span>
+              <span class="control-value" id="spawnRateVal">1.0x</span>
+            </div>
+            <input type="range" id="spawnRateInput" min="0.3" max="2.2" step="0.1" value="1.0" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Kích thước</span>
+              <span class="control-value" id="sizeVal">1.0x</span>
+            </div>
+            <input type="range" id="sizeInput" min="0.5" max="1.8" step="0.1" value="1.0" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Lấp lánh</span>
+              <span class="control-value" id="sparkleVal">1.0x</span>
+            </div>
+            <input type="range" id="sparkleInput" min="0.2" max="2.0" step="0.1" value="1.0" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Trọng lực</span>
+              <span class="control-value" id="gravityVal">0.035</span>
+            </div>
+            <input type="range" id="gravityInput" min="0" max="0.12" step="0.005" value="0.035" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Gió ngang</span>
+              <span class="control-value" id="windVal">0.00</span>
+            </div>
+            <input type="range" id="windInput" min="-0.5" max="0.5" step="0.05" value="0" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Lực tương tác</span>
+              <span class="control-value" id="repelVal">1.0x</span>
+            </div>
+            <input type="range" id="repelInput" min="0" max="2.2" step="0.1" value="1.0" />
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Kiểu lực theo con trỏ chuột</span>
+          </div>
+          <div class="seg-selector" id="forceModeSelector">
+            <button type="button" class="seg-btn active" data-force-mode="repel">💨 Đẩy tuyết</button>
+            <button type="button" class="seg-btn" data-force-mode="magnet">🌀 Xoáy hút</button>
+            <button type="button" class="seg-btn" data-force-mode="off">Tắt lực</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Mật độ tuyết rơi nền</span>
+            <span class="control-value" id="ambientDensityVal">0.7x</span>
+          </div>
+          <input type="range" id="ambientDensityInput" min="0.2" max="2.0" step="0.1" value="0.7" />
+        </div>
+
+        <div class="toggles-row">
+          <label class="toggle-chip">
+            <input type="checkbox" id="ambientSnowCheck" />
+            <span>Tuyết rơi nền</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="snowAccumulationCheck" />
+            <span>Tuyết đọng đáy</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="constellationCheck" />
+            <span>Mạng tinh thể</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="scrollBreezeCheck" checked />
+            <span>Gió cuộn trang</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="naturalWindCheck" checked />
+            <span>Gió tự nhiên</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="holdChargeCheck" checked />
+            <span>Giữ chuột tụ nổ</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="clickBurstCheck" checked />
+            <span>Click bung tuyết</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="smoothCursorCheck" />
+            <span>Con trỏ mượt</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="cursorGlowCheck" checked />
+            <span>Sáng đầu chuột</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 3: THÚ CƯNG -->
+      <div class="tab-pane" data-pane="pets">
+        <label class="pet-hero-toggle">
+          <span>🐾 Hiện thú cưng đi dưới màn hình</span>
+          <input type="checkbox" id="petsEnabledCheck" checked />
+        </label>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Chọn các loài thú</span>
+            <span class="control-value" id="speciesCountVal">3 loài</span>
+          </div>
+          <div class="preset-grid" id="speciesGrid">
+            <button type="button" class="preset-btn active" data-species="penguin">🐧 Cánh cụt</button>
+            <button type="button" class="preset-btn active" data-species="fox">🦊 Cáo tuyết</button>
+            <button type="button" class="preset-btn active" data-species="rabbit">🐇 Thỏ trắng</button>
+            <button type="button" class="preset-btn" data-species="reindeer">🦌 Tuần lộc</button>
+            <button type="button" class="preset-btn" data-species="cat">🐈 Mèo tuyết</button>
+            <button type="button" class="preset-btn" data-species="bear">🐻‍❄️ Gấu trắng</button>
+          </div>
+        </div>
+
+        <div class="sliders-grid cols-3">
+          <div class="control-group">
+            <div class="control-label">
+              <span>Số lượng</span>
+              <span class="control-value" id="petCountVal">3</span>
+            </div>
+            <input type="range" id="petCountInput" min="1" max="8" step="1" value="3" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Kích thước</span>
+              <span class="control-value" id="petScaleVal">1.0x</span>
+            </div>
+            <input type="range" id="petScaleInput" min="0.6" max="1.5" step="0.1" value="1.0" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Tốc độ</span>
+              <span class="control-value" id="petSpeedVal">1.0x</span>
+            </div>
+            <input type="range" id="petSpeedInput" min="0.5" max="2.0" step="0.1" value="1.0" />
+          </div>
+        </div>
+
+        <div class="toggles-row">
+          <label class="toggle-chip">
+            <input type="checkbox" id="petFollowCheck" checked />
+            <span>Theo chuột gần</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="petGroundCheck" checked />
+            <span>Thềm tuyết đáy</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="petFootprintCheck" checked />
+            <span>Dấu chân tuyết</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="petClickCheck" checked />
+            <span>Click chọc thú</span>
+          </label>
+        </div>
+
+        <div class="export-grid">
+          <button type="button" class="secondary-btn" id="gatherPetsBtn">📣 Tụ họp giữa màn</button>
+          <button type="button" class="primary-btn" id="jumpPetsBtn">🎉 Cho tất cả nhảy</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: NỀN & NHÚNG -->
+      <div class="tab-pane" data-pane="embed">
+        <div class="control-group">
+          <div class="control-label">
+            <span>Màu nền thử nghiệm (hãy thử "Giấy trắng")</span>
+          </div>
+          <div class="seg-selector cols-4" id="themeSelector">
+            <button type="button" class="seg-btn active" data-theme-target="midnight">Đêm đông</button>
+            <button type="button" class="seg-btn" data-theme-target="aurora">Cực quang</button>
+            <button type="button" class="seg-btn" data-theme-target="twilight">Tím sương</button>
+            <button type="button" class="seg-btn" data-theme-target="paper">Giấy trắng</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Chế độ tương phản trên nền sáng</span>
+          </div>
+          <div class="seg-selector" id="lightModeSelector">
+            <button type="button" class="seg-btn active" data-light-mode="auto">Tự động</button>
+            <button type="button" class="seg-btn" data-light-mode="dark">Nền tối</button>
+            <button type="button" class="seg-btn" data-light-mode="light">Nền sáng</button>
+          </div>
+        </div>
+
+        <div class="toggles-row">
+          <label class="toggle-chip">
+            <input type="checkbox" id="excludeDemoCheck" />
+            <span>Thử vùng loại trừ</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="pauseHiddenCheck" checked />
+            <span>Nghỉ khi ẩn tab</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="reducedMotionCheck" checked />
+            <span>Reduce Motion</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="autoThrottleCheck" checked />
+            <span>Tự giảm tải FPS</span>
+          </label>
+        </div>
+
+        <div class="bookmarklet-box">
+          <div class="bookmarklet-desc">
+            <strong>Chạy thử trên mọi website (Bookmarklet):</strong> Kéo nút dưới lên thanh dấu trang (Bookmark Bar), rồi nhấn vào nó khi đang mở bất kỳ trang web nào để bật/tắt hiệu ứng.
+          </div>
+          <div class="bookmarklet-row">
+            <a href="#" class="bookmarklet-drag" id="bookmarkletLink" title="Kéo lên thanh Bookmark để dùng trên web bất kỳ">❄️ Tuyết theo chuột</a>
+            <button type="button" class="secondary-btn" id="copyBookmarkletBtn" title="Copy URL javascript:... để dán vào Bookmark">Copy URL</button>
+          </div>
+        </div>
+
+        <div class="export-grid">
+          <button type="button" class="primary-btn" id="copyHtmlBtn">Copy mã HTML</button>
+          <button type="button" class="secondary-btn" id="copyReactBtn">Copy React Hook</button>
+          <button type="button" class="secondary-btn" id="copyShareLinkBtn">Copy Link cấu hình</button>
+          <button type="button" class="secondary-btn" id="burstNowBtn">Bắn pháo tuyết</button>
+        </div>
+
+        <div class="ext-note">
+          <strong>🧩 Chrome / Edge Extension (Chạy tự động mọi web):</strong>
+          Mở <code>chrome://extensions</code> → Bật <strong>Developer mode</strong> → bấm <strong>Load unpacked</strong> và chọn thư mục <code>extension/</code>.
+        </div>
+
+        <div class="status-toast" id="statusToast"></div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="snow-cursor.js" data-manual="true"></script>
+  <script src="snow-pets.js" data-manual="true"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'snow_cursor_demo_cfg_v2';
+      const panel = document.getElementById('controlPanel');
+      const togglePanelBtn = document.getElementById('togglePanelBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const statusToast = document.getElementById('statusToast');
+
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanes = document.querySelectorAll('.tab-pane');
+
+      const presetBtns = document.querySelectorAll('.preset-btn');
+      const presetLabelVal = document.getElementById('presetLabelVal');
+
+      const swatchBtns = document.querySelectorAll('.swatch-btn');
+      const customColorWrap = document.getElementById('customColorWrap');
+      const customColorInput = document.getElementById('customColorInput');
+      const colorLabelVal = document.getElementById('colorLabelVal');
+
+      const shapeBtns = document.querySelectorAll('.shape-btn');
+      const shapeLabelVal = document.getElementById('shapeLabelVal');
+      const emojiBox = document.getElementById('emojiBox');
+      const imageBox = document.getElementById('imageBox');
+      const customEmojiInput = document.getElementById('customEmojiInput');
+      const customImageInput = document.getElementById('customImageInput');
+      const imageFileInput = document.getElementById('imageFileInput');
+      const emojiChips = document.querySelectorAll('[data-emoji]');
+
+      const spawnRateInput = document.getElementById('spawnRateInput');
+      const sizeInput = document.getElementById('sizeInput');
+      const sparkleInput = document.getElementById('sparkleInput');
+      const gravityInput = document.getElementById('gravityInput');
+      const windInput = document.getElementById('windInput');
+      const repelInput = document.getElementById('repelInput');
+      const ambientDensityInput = document.getElementById('ambientDensityInput');
+
+      const spawnRateVal = document.getElementById('spawnRateVal');
+      const sizeVal = document.getElementById('sizeVal');
+      const sparkleVal = document.getElementById('sparkleVal');
+      const gravityVal = document.getElementById('gravityVal');
+      const windVal = document.getElementById('windVal');
+      const repelVal = document.getElementById('repelVal');
+      const ambientDensityVal = document.getElementById('ambientDensityVal');
+
+      const ambientSnowCheck = document.getElementById('ambientSnowCheck');
+      const snowAccumulationCheck = document.getElementById('snowAccumulationCheck');
+      const constellationCheck = document.getElementById('constellationCheck');
+      const scrollBreezeCheck = document.getElementById('scrollBreezeCheck');
+      const naturalWindCheck = document.getElementById('naturalWindCheck');
+      const holdChargeCheck = document.getElementById('holdChargeCheck');
+      const clickBurstCheck = document.getElementById('clickBurstCheck');
+      const smoothCursorCheck = document.getElementById('smoothCursorCheck');
+      const cursorGlowCheck = document.getElementById('cursorGlowCheck');
+      const forceModeBtns = document.querySelectorAll('[data-force-mode]');
+
+      const zenModeBtn = document.getElementById('zenModeBtn');
+      const zenExitBtn = document.getElementById('zenExitBtn');
+      const zenTime = document.getElementById('zenTime');
+      const zenDate = document.getElementById('zenDate');
+
+      const themeBtns = document.querySelectorAll('[data-theme-target]');
+      const lightModeBtns = document.querySelectorAll('[data-light-mode]');
+      const excludeDemoCheck = document.getElementById('excludeDemoCheck');
+      const pauseHiddenCheck = document.getElementById('pauseHiddenCheck');
+      const reducedMotionCheck = document.getElementById('reducedMotionCheck');
+      const autoThrottleCheck = document.getElementById('autoThrottleCheck');
+      const noSnowDemo = document.getElementById('noSnowDemo');
+
+      const bookmarkletLink = document.getElementById('bookmarkletLink');
+      const copyBookmarkletBtn = document.getElementById('copyBookmarkletBtn');
+      const copyHtmlBtn = document.getElementById('copyHtmlBtn');
+      const copyReactBtn = document.getElementById('copyReactBtn');
+      const copyShareLinkBtn = document.getElementById('copyShareLinkBtn');
+      const burstNowBtn = document.getElementById('burstNowBtn');
+
+      const petsEnabledCheck = document.getElementById('petsEnabledCheck');
+      const speciesBtns = document.querySelectorAll('[data-species]');
+      const speciesCountVal = document.getElementById('speciesCountVal');
+      const petCountInput = document.getElementById('petCountInput');
+      const petScaleInput = document.getElementById('petScaleInput');
+      const petSpeedInput = document.getElementById('petSpeedInput');
+      const petCountVal = document.getElementById('petCountVal');
+      const petScaleVal = document.getElementById('petScaleVal');
+      const petSpeedVal = document.getElementById('petSpeedVal');
+      const petFollowCheck = document.getElementById('petFollowCheck');
+      const petGroundCheck = document.getElementById('petGroundCheck');
+      const petFootprintCheck = document.getElementById('petFootprintCheck');
+      const petClickCheck = document.getElementById('petClickCheck');
+      const gatherPetsBtn = document.getElementById('gatherPetsBtn');
+      const jumpPetsBtn = document.getElementById('jumpPetsBtn');
+
+      let currentColorMode = 'white';
+      let currentCustomColor = '#67e8f9';
+      let currentShape = 'classic';
+      let currentLightMode = 'auto';
+      let currentTheme = 'midnight';
+      let currentForceMode = 'repel';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        statusToast.textContent = msg;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          statusToast.textContent = '';
+        }, 2400);
+      }
+
+      function previewBurst() {
+        const x = Math.min(window.innerWidth * 0.4, Math.max(150, window.innerWidth - 470));
+        const y = window.innerHeight * 0.46;
+        window.SnowCursor.burst(x, y, 28, 1.05);
+      }
+
+      function toggleSubBoxes() {
+        emojiBox.classList.toggle('visible', currentShape === 'emoji');
+        imageBox.classList.toggle('visible', currentShape === 'image');
+      }
+
+      function buildBookmarkletCode(cfg) {
+        const cleanCfg = Object.assign({}, cfg);
+        delete cleanCfg.excludeSelector;
+        const compactSrc = window.SnowCursor._factorySource
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .replace(/^[ \t]+/gm, '')
+          .replace(/\r?\n+/g, '\n');
+        const cfgStr = JSON.stringify(cleanCfg);
+        const rawCode = `(()=>{if(window.SnowCursor&&window.SnowCursor.instance){window.SnowCursor.destroy();return;}(${compactSrc})(window);window.SnowCursor.init(${cfgStr});})();`;
+        return 'javascript:' + encodeURI(rawCode).replace(/#/g, '%23');
+      }
+
+      function readConfigFromUI() {
+        const excludeSel = excludeDemoCheck.checked
+          ? '#controlPanel, .no-snow-demo'
+          : '#controlPanel';
+
+        return {
+          colorMode: currentColorMode,
+          customColor: currentCustomColor,
+          lightMode: currentLightMode,
+          flakeShape: currentShape,
+          customEmoji: customEmojiInput.value || '❄️',
+          customImage: customImageInput.value.trim(),
+          spawnRate: parseFloat(spawnRateInput.value),
+          particleSize: parseFloat(sizeInput.value),
+          sparkleIntensity: parseFloat(sparkleInput.value),
+          gravity: parseFloat(gravityInput.value),
+          wind: parseFloat(windInput.value),
+          naturalWind: naturalWindCheck.checked,
+          ambientSnow: ambientSnowCheck.checked,
+          ambientDensity: parseFloat(ambientDensityInput.value),
+          cursorForceMode: currentForceMode,
+          repelStrength: parseFloat(repelInput.value),
+          snowAccumulation: snowAccumulationCheck.checked,
+          constellation: constellationCheck.checked,
+          scrollBreeze: scrollBreezeCheck.checked,
+          holdCharge: holdChargeCheck.checked,
+          clickBurst: clickBurstCheck.checked,
+          smoothCursor: smoothCursorCheck.checked,
+          cursorGlow: cursorGlowCheck.checked,
+          pauseOnHidden: pauseHiddenCheck.checked,
+          respectReducedMotion: reducedMotionCheck.checked,
+          autoThrottle: autoThrottleCheck.checked,
+          excludeSelector: excludeSel
+        };
+      }
+
+      function readPetsConfigFromUI() {
+        const selectedSpecies = Array.from(speciesBtns)
+          .filter((b) => b.classList.contains('active'))
+          .map((b) => b.getAttribute('data-species'));
+        if (selectedSpecies.length === 0) {
+          selectedSpecies.push('penguin');
+          const firstBtn = document.querySelector('[data-species="penguin"]');
+          if (firstBtn) firstBtn.classList.add('active');
+        }
+        return {
+          enabled: petsEnabledCheck.checked,
+          zIndex: 15,
+          count: parseInt(petCountInput.value, 10),
+          species: selectedSpecies,
+          scale: parseFloat(petScaleInput.value),
+          speed: parseFloat(petSpeedInput.value),
+          followCursor: petFollowCheck.checked,
+          showGround: petGroundCheck.checked,
+          showFootprints: petFootprintCheck.checked,
+          reactOnClick: petClickCheck.checked,
+          lightMode: currentLightMode,
+          pauseOnHidden: pauseHiddenCheck.checked,
+          respectReducedMotion: reducedMotionCheck.checked,
+          excludeSelector: excludeDemoCheck.checked ? '#controlPanel, .no-snow-demo' : '#controlPanel'
+        };
+      }
+
+      function updateValueBadges(cfg, petsCfg) {
+        spawnRateVal.textContent = cfg.spawnRate.toFixed(1) + 'x';
+        sizeVal.textContent = cfg.particleSize.toFixed(1) + 'x';
+        sparkleVal.textContent = cfg.sparkleIntensity.toFixed(1) + 'x';
+        gravityVal.textContent = cfg.gravity.toFixed(3);
+        windVal.textContent = (cfg.wind >= 0 ? '+' : '') + cfg.wind.toFixed(2);
+        repelVal.textContent = cfg.repelStrength.toFixed(1) + 'x';
+        ambientDensityVal.textContent = cfg.ambientDensity.toFixed(1) + 'x';
+        if (petsCfg) {
+          speciesCountVal.textContent = petsCfg.species.length + ' loài';
+          petCountVal.textContent = String(petsCfg.count);
+          petScaleVal.textContent = petsCfg.scale.toFixed(1) + 'x';
+          petSpeedVal.textContent = petsCfg.speed.toFixed(1) + 'x';
+        }
+      }
+
+      function syncAll(persist = true) {
+        const cfg = readConfigFromUI();
+        const petsCfg = readPetsConfigFromUI();
+        updateValueBadges(cfg, petsCfg);
+        toggleSubBoxes();
+        noSnowDemo.classList.toggle('visible', excludeDemoCheck.checked);
+
+        if (window.SnowCursor.instance) {
+          window.SnowCursor.update(cfg);
+        } else {
+          window.SnowCursor.init(cfg);
+        }
+
+        if (window.SnowPets) {
+          if (window.SnowPets.instance) {
+            window.SnowPets.update(petsCfg);
+          } else {
+            window.SnowPets.init(petsCfg);
+          }
+        }
+
+        bookmarkletLink.href = buildBookmarkletCode(cfg);
+
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ cfg, pets: petsCfg, theme: currentTheme }));
+          } catch (_) {}
+        }
+        return cfg;
+      }
+
+      function applyStateToUI(cfg, themeName) {
+        if (themeName) {
+          currentTheme = themeName;
+          document.body.setAttribute('data-theme', themeName);
+          themeBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-theme-target') === themeName));
+        }
+
+        if (cfg.colorMode) {
+          currentColorMode = cfg.colorMode;
+          if (cfg.colorMode === 'custom') {
+            currentCustomColor = cfg.customColor || '#67e8f9';
+            customColorInput.value = currentCustomColor;
+            customColorWrap.style.setProperty('--custom-preview', currentCustomColor);
+            swatchBtns.forEach((b) => b.classList.remove('active'));
+            customColorWrap.classList.add('active');
+            colorLabelVal.textContent = currentCustomColor.toUpperCase();
+            document.documentElement.style.setProperty('--accent-glow', currentCustomColor);
+          } else {
+            customColorWrap.classList.remove('active');
+            swatchBtns.forEach((b) => {
+              const match = b.getAttribute('data-color') === cfg.colorMode;
+              b.classList.toggle('active', match);
+              if (match) {
+                colorLabelVal.textContent = b.getAttribute('data-label');
+                document.documentElement.style.setProperty('--accent-glow', b.getAttribute('data-glow') || '#ffffff');
+              }
+            });
+          }
+        }
+
+        if (cfg.flakeShape) {
+          currentShape = cfg.flakeShape;
+          shapeBtns.forEach((b) => {
+            const match = b.getAttribute('data-shape') === cfg.flakeShape;
+            b.classList.toggle('active', match);
+            if (match) shapeLabelVal.textContent = b.getAttribute('data-label');
+          });
+        }
+
+        if (cfg.lightMode) {
+          currentLightMode = cfg.lightMode;
+          lightModeBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-light-mode') === cfg.lightMode));
+        }
+
+        if (cfg.cursorForceMode) {
+          currentForceMode = cfg.cursorForceMode;
+          forceModeBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-force-mode') === cfg.cursorForceMode));
+        }
+
+        if (cfg.customEmoji !== undefined) customEmojiInput.value = cfg.customEmoji;
+        if (cfg.customImage !== undefined) customImageInput.value = cfg.customImage;
+        if (cfg.spawnRate !== undefined) spawnRateInput.value = String(cfg.spawnRate);
+        if (cfg.particleSize !== undefined) sizeInput.value = String(cfg.particleSize);
+        if (cfg.sparkleIntensity !== undefined) sparkleInput.value = String(cfg.sparkleIntensity);
+        if (cfg.gravity !== undefined) gravityInput.value = String(cfg.gravity);
+        if (cfg.wind !== undefined) windInput.value = String(cfg.wind);
+        if (cfg.repelStrength !== undefined) repelInput.value = String(cfg.repelStrength);
+        if (cfg.ambientDensity !== undefined) ambientDensityInput.value = String(cfg.ambientDensity);
+
+        if (cfg.ambientSnow !== undefined) ambientSnowCheck.checked = Boolean(cfg.ambientSnow);
+        if (cfg.snowAccumulation !== undefined) snowAccumulationCheck.checked = Boolean(cfg.snowAccumulation);
+        if (cfg.constellation !== undefined) constellationCheck.checked = Boolean(cfg.constellation);
+        if (cfg.scrollBreeze !== undefined) scrollBreezeCheck.checked = Boolean(cfg.scrollBreeze);
+        if (cfg.naturalWind !== undefined) naturalWindCheck.checked = Boolean(cfg.naturalWind);
+        if (cfg.holdCharge !== undefined) holdChargeCheck.checked = Boolean(cfg.holdCharge);
+        if (cfg.clickBurst !== undefined) clickBurstCheck.checked = Boolean(cfg.clickBurst);
+        if (cfg.smoothCursor !== undefined) smoothCursorCheck.checked = Boolean(cfg.smoothCursor);
+        if (cfg.cursorGlow !== undefined) cursorGlowCheck.checked = Boolean(cfg.cursorGlow);
+        if (cfg.pauseOnHidden !== undefined) pauseHiddenCheck.checked = Boolean(cfg.pauseOnHidden);
+        if (cfg.respectReducedMotion !== undefined) reducedMotionCheck.checked = Boolean(cfg.respectReducedMotion);
+        if (cfg.autoThrottle !== undefined) autoThrottleCheck.checked = Boolean(cfg.autoThrottle);
+      }
+
+      function applyPetsToUI(pets) {
+        if (!pets) return;
+        if (pets.enabled !== undefined) petsEnabledCheck.checked = Boolean(pets.enabled);
+        if (Array.isArray(pets.species) && pets.species.length > 0) {
+          speciesBtns.forEach((b) => {
+            b.classList.toggle('active', pets.species.includes(b.getAttribute('data-species')));
+          });
+        }
+        if (pets.count !== undefined) petCountInput.value = String(pets.count);
+        if (pets.scale !== undefined) petScaleInput.value = String(pets.scale);
+        if (pets.speed !== undefined) petSpeedInput.value = String(pets.speed);
+        if (pets.followCursor !== undefined) petFollowCheck.checked = Boolean(pets.followCursor);
+        if (pets.showGround !== undefined) petGroundCheck.checked = Boolean(pets.showGround);
+        if (pets.showFootprints !== undefined) petFootprintCheck.checked = Boolean(pets.showFootprints);
+        if (pets.reactOnClick !== undefined) petClickCheck.checked = Boolean(pets.reactOnClick);
+      }
+
+      /* Tabs */
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          tabPanes.forEach((p) => p.classList.toggle('active', p.getAttribute('data-pane') === target));
+        });
+      });
+
+      /* Presets */
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-preset');
+          const preset = window.SnowCursor.PRESETS[key];
+          if (!preset) return;
+          presetBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          presetLabelVal.textContent = btn.textContent.replace(/^[^\s]+\s*/, '');
+          applyStateToUI(preset);
+          syncAll();
+          previewBurst();
+        });
+      });
+
+      function markCustomPreset() {
+        presetBtns.forEach((b) => b.classList.remove('active'));
+        presetLabelVal.textContent = 'Tùy chỉnh';
+      }
+
+      /* Swatches */
+      swatchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          markCustomPreset();
+          applyStateToUI({ colorMode: btn.getAttribute('data-color') });
+          syncAll();
+          previewBurst();
+        });
+      });
+
+      customColorInput.addEventListener('input', () => {
+        markCustomPreset();
+        applyStateToUI({ colorMode: 'custom', customColor: customColorInput.value });
+        syncAll();
+      });
+
+      customColorInput.addEventListener('change', () => {
+        previewBurst();
+      });
+
+      /* Shapes */
+      shapeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          markCustomPreset();
+          applyStateToUI({ flakeShape: btn.getAttribute('data-shape') });
+          syncAll();
+          previewBurst();
+        });
+      });
+
+      customEmojiInput.addEventListener('input', () => {
+        markCustomPreset();
+        syncAll();
+      });
+
+      emojiChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          customEmojiInput.value = chip.getAttribute('data-emoji');
+          markCustomPreset();
+          syncAll();
+          previewBurst();
+        });
+      });
+
+      customImageInput.addEventListener('change', () => {
+        markCustomPreset();
+        syncAll();
+        previewBurst();
+      });
+
+      imageFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === 'string') {
+            customImageInput.value = reader.result;
+            markCustomPreset();
+            syncAll(false); /* Không lưu chuỗi base64 quá dài vào localStorage */
+            previewBurst();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      /* Sliders & Toggles */
+      [
+        spawnRateInput, sizeInput, sparkleInput, gravityInput, windInput, repelInput, ambientDensityInput,
+        ambientSnowCheck, snowAccumulationCheck, constellationCheck, scrollBreezeCheck,
+        naturalWindCheck, holdChargeCheck, clickBurstCheck, smoothCursorCheck, cursorGlowCheck,
+        excludeDemoCheck, pauseHiddenCheck, reducedMotionCheck, autoThrottleCheck
+      ].forEach((el) => {
+        el.addEventListener('input', () => {
+          markCustomPreset();
+          syncAll();
+        });
+        el.addEventListener('change', () => {
+          markCustomPreset();
+          syncAll();
+        });
+      });
+
+      forceModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          markCustomPreset();
+          applyStateToUI({ cursorForceMode: btn.getAttribute('data-force-mode') });
+          syncAll();
+        });
+      });
+
+      /* Zen / Screensaver Mode */
+      function updateZenClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        zenTime.textContent = `${hh}:${mm}`;
+        const weekdays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mo = String(now.getMonth() + 1).padStart(2, '0');
+        zenDate.textContent = `${weekdays[now.getDay()]}, ${dd}/${mo}/${now.getFullYear()}`;
+      }
+
+      function toggleZenMode(force) {
+        const active = typeof force === 'boolean'
+          ? document.body.classList.toggle('zen-mode', force)
+          : document.body.classList.toggle('zen-mode');
+        if (active) updateZenClock();
+      }
+
+      zenModeBtn.addEventListener('click', () => toggleZenMode(true));
+      zenExitBtn.addEventListener('click', () => toggleZenMode(false));
+
+      window.addEventListener('keydown', (e) => {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.key === 'h' || e.key === 'H') {
+          toggleZenMode();
+        } else if (e.key === 'Escape' && document.body.classList.contains('zen-mode')) {
+          toggleZenMode(false);
+        }
+      });
+
+      updateZenClock();
+      setInterval(updateZenClock, 15000);
+
+      /* Pets controls */
+      speciesBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const activeCount = Array.from(speciesBtns).filter((b) => b.classList.contains('active')).length;
+          if (btn.classList.contains('active') && activeCount <= 1) {
+            showToast('Cần giữ ít nhất 1 loài thú!');
+            return;
+          }
+          btn.classList.toggle('active');
+          syncAll();
+        });
+      });
+
+      [
+        petsEnabledCheck, petCountInput, petScaleInput, petSpeedInput,
+        petFollowCheck, petGroundCheck, petFootprintCheck, petClickCheck
+      ].forEach((el) => {
+        el.addEventListener('input', () => syncAll());
+        el.addEventListener('change', () => syncAll());
+      });
+
+      gatherPetsBtn.addEventListener('click', () => {
+        if (!petsEnabledCheck.checked) {
+          petsEnabledCheck.checked = true;
+          syncAll();
+        }
+        window.SnowPets.gather();
+      });
+
+      jumpPetsBtn.addEventListener('click', () => {
+        if (!petsEnabledCheck.checked) {
+          petsEnabledCheck.checked = true;
+          syncAll();
+        }
+        window.SnowPets.jumpAll();
+      });
+
+      /* Themes & LightMode */
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const theme = btn.getAttribute('data-theme-target');
+          applyStateToUI({}, theme);
+          syncAll();
+          setTimeout(() => {
+            window.SnowCursor.refreshTheme();
+            if (window.SnowPets) window.SnowPets.refreshTheme();
+          }, 40);
+        });
+      });
+
+      lightModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyStateToUI({ lightMode: btn.getAttribute('data-light-mode') });
+          syncAll();
+          previewBurst();
+        });
+      });
+
+      /* Panel controls */
+      togglePanelBtn.addEventListener('click', () => {
+        const collapsed = panel.classList.toggle('collapsed');
+        togglePanelBtn.textContent = collapsed ? 'Mở rộng' : 'Thu gọn';
+      });
+
+      resetBtn.addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        try { history.replaceState(null, '', window.location.href.split('#')[0]); } catch (_) {}
+        excludeDemoCheck.checked = false;
+        applyStateToUI(Object.assign({}, window.SnowCursor.DEFAULTS, window.SnowCursor.PRESETS.winter), 'midnight');
+        applyPetsToUI(window.SnowPets.DEFAULTS);
+        presetBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-preset') === 'winter'));
+        presetLabelVal.textContent = 'Đêm đông';
+        syncAll();
+        previewBurst();
+      });
+
+      /* Export Actions */
+      function exportableConfig() {
+        const cfg = readConfigFromUI();
+        if (cfg.colorMode !== 'custom') delete cfg.customColor;
+        if (cfg.flakeShape !== 'emoji') delete cfg.customEmoji;
+        if (cfg.flakeShape !== 'image' || !cfg.customImage) delete cfg.customImage;
+        if (!excludeDemoCheck.checked) delete cfg.excludeSelector;
+        return cfg;
+      }
+
+      function exportablePetsConfig() {
+        const p = readPetsConfigFromUI();
+        delete p.zIndex;
+        if (!excludeDemoCheck.checked) delete p.excludeSelector;
+        return p;
+      }
+
+      async function copyText(text, successMsg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+        } catch (_) {
+          showToast('Trình duyệt không cho phép copy tự động.');
+        }
+      }
+
+      copyHtmlBtn.addEventListener('click', () => {
+        const cfg = exportableConfig();
+        const pets = exportablePetsConfig();
+        let snippet = `<script src="snow-cursor.js" data-manual="true"><\/script>\n`;
+        if (pets.enabled) {
+          snippet += `<script src="snow-pets.js" data-manual="true"><\/script>\n`;
+        }
+        snippet += `<script>\n  SnowCursor.init(${JSON.stringify(cfg, null, 2)});`;
+        if (pets.enabled) {
+          snippet += `\n  SnowPets.init(${JSON.stringify(pets, null, 2)});`;
+        }
+        snippet += `\n<\/script>`;
+        copyText(snippet, '✓ Đã copy mã HTML nhúng!');
+      });
+
+      copyReactBtn.addEventListener('click', () => {
+        const cfg = exportableConfig();
+        const pets = exportablePetsConfig();
+        const petsInit = pets.enabled
+          ? `\n    window.SnowPets?.init(${JSON.stringify(pets, null, 4)});`
+          : '';
+        const petsDestroy = pets.enabled
+          ? `\n      window.SnowPets?.destroy();`
+          : '';
+        const snippet = `import { useEffect } from 'react';\n\nexport function SnowCursorOverlay() {\n  useEffect(() => {\n    window.SnowCursor?.init(${JSON.stringify(cfg, null, 4)});${petsInit}\n    return () => {\n      window.SnowCursor?.destroy();${petsDestroy}\n    };\n  }, []);\n\n  return null;\n}`;
+        copyText(snippet, '✓ Đã copy component React!');
+      });
+
+      copyShareLinkBtn.addEventListener('click', () => {
+        const payload = { cfg: exportableConfig(), pets: exportablePetsConfig(), theme: currentTheme };
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+        const baseUrl = window.location.href.split('#')[0];
+        const url = `${baseUrl}#cfg=${encoded}`;
+        try { history.replaceState(null, '', `#cfg=${encoded}`); } catch (_) {}
+        copyText(url, '✓ Đã copy link chia sẻ cấu hình!');
+      });
+
+      copyBookmarkletBtn.addEventListener('click', () => {
+        copyText(bookmarkletLink.href, '✓ Đã copy URL Bookmarklet!');
+      });
+
+      bookmarkletLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Hãy kéo nút này lên thanh Bookmark (Ctrl+Shift+B)!');
+      });
+
+      burstNowBtn.addEventListener('click', () => {
+        previewBurst();
+      });
+
+      /* Khôi phục cấu hình từ URL hash hoặc localStorage */
+      function restoreInitialState() {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#cfg=')) {
+          try {
+            const raw = decodeURIComponent(escape(atob(hash.slice(5))));
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.cfg) {
+              applyStateToUI(parsed.cfg, parsed.theme || 'midnight');
+              if (parsed.pets) applyPetsToUI(parsed.pets);
+              markCustomPreset();
+              return;
+            }
+          } catch (_) {}
+        }
+
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.cfg) {
+              applyStateToUI(parsed.cfg, parsed.theme || 'midnight');
+              if (parsed.pets) applyPetsToUI(parsed.pets);
+              return;
+            }
+          }
+        } catch (_) {}
+
+        applyStateToUI(window.SnowCursor.PRESETS.winter, 'midnight');
+        applyPetsToUI(window.SnowPets.DEFAULTS);
+      }
+
+      restoreInitialState();
+      syncAll(false);
+
+      window.addEventListener('load', () => {
+        setTimeout(() => previewBurst(), 250);
+      });
+    })();
+  </script>
+</body>
+</html>
