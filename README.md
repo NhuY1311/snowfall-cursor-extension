@@ -2,6 +2,8 @@
 
 Hiệu ứng hạt tuyết lấp lánh tương tác theo chuột và đàn thú cưng mùa đông đi dạo ở đáy màn hình — viết bằng **HTML / CSS / JavaScript thuần (Zero dependencies)**, kèm gói **Chrome / Edge Extension (Manifest V3)** để chạy trên mọi website.
 
+🔗 **Demo trực tiếp (GitHub Pages):** https://nhuy1311.github.io/snowfall-cursor-extension/
+
 ---
 
 ## ✨ Tính năng chính
@@ -30,9 +32,18 @@ Hiệu ứng hạt tuyết lấp lánh tương tác theo chuột và đàn thú 
 ## 🚀 Cách sử dụng nhanh
 
 ### Mở trang Demo trực tiếp
-Mở file `index.html` bằng bất kỳ trình duyệt hiện đại nào để trải nghiệm và tùy chỉnh trực tiếp.
+- **Trực tuyến:** Truy cập ngay https://nhuy1311.github.io/snowfall-cursor-extension/ để trải nghiệm, tùy chỉnh kiểu dáng và lấy Bookmarklet.
+- **Chạy trên máy:** Mở file `index.html` bằng bất kỳ trình duyệt hiện đại nào.
 
-### Nhúng vào website HTML
+### Nhúng nhanh qua CDN (không cần tải file)
+Dán trực tiếp 1–2 dòng sau vào trước thẻ `</body>` trên website của bạn:
+
+```html
+<script src="https://nhuy1311.github.io/snowfall-cursor-extension/snow-cursor.js"></script>
+<script src="https://nhuy1311.github.io/snowfall-cursor-extension/snow-pets.js"></script>
+```
+
+### Nhúng từ file cục bộ vào website HTML
 Chép `snow-cursor.js` (và `snow-pets.js` nếu muốn dùng thú cưng) vào dự án, sau đó thêm trước thẻ `</body>`:
 
 ```html
